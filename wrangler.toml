@@ -1,0 +1,22 @@
+# Cloudflare Worker — secure AI backend for Italiano.
+# Secrets (never commit them):  npx wrangler secret put ANTHROPIC_API_KEY
+#                               npx wrangler secret put APP_ACCESS_TOKEN   (optional but recommended)
+name = "italiano-ai"
+main = "worker/src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Comma-separated list of origins allowed to call the Worker (your Pages URL + local dev).
+ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
+# Model used for every AI task. Change here without touching code.
+AI_MODEL = "claude-opus-5-5"
+# Hard server-side cap on AI requests per UTC day (per isolate unless the USAGE KV binding is configured).
+MAX_REQUESTS_PER_DAY = "150"
+
+# Optional: persistent daily usage counter. Create with
+#   npx wrangler kv namespace create USAGE
+# and paste the id below, then uncomment.
+# [[kv_namespaces]]
+# binding = "USAGE"
+# id = "<your-kv-namespace-id>"

@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens — warm ivory paper, charcoal ink, olive & burgundy.
+   Colours are CSS variables so dark mode swaps the whole palette.
+   ------------------------------------------------------------------ */
+:root {
+  --c-paper: #f7f3ea;
+  --c-paper-2: #efe8d8;
+  --c-paper-3: #e6dcc6;
+  --c-card: #fbf8f1;
+  --c-ink: #26241f;
+  --c-ink-2: #5d584d;
+  --c-ink-3: #8a8373;
+  --c-line: #ddd4c2;
+  --c-olive: #5f6b3a;
+  --c-olive-soft: #e3e5cf;
+  --c-wine: #7a2e3a;
+  --c-wine-soft: #f0dcdc;
+  --c-ochre: #9a7228;
+  color-scheme: light;
+}
+
+.dark {
+  --c-paper: #1b1a17;
+  --c-paper-2: #23211d;
+  --c-paper-3: #2d2a24;
+  --c-card: #201f1b;
+  --c-ink: #ebe5d6;
+  --c-ink-2: #b3ab99;
+  --c-ink-3: #847d6d;
+  --c-line: #3a372f;
+  --c-olive: #a3ae74;
+  --c-olive-soft: #2c2f20;
+  --c-wine: #d08592;
+  --c-wine-soft: #3a2327;
+  --c-ochre: #d0a656;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--c-paper);
+  --color-paper-2: var(--c-paper-2);
+  --color-paper-3: var(--c-paper-3);
+  --color-card: var(--c-card);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-line: var(--c-line);
+  --color-olive: var(--c-olive);
+  --color-olive-soft: var(--c-olive-soft);
+  --color-wine: var(--c-wine);
+  --color-wine-soft: var(--c-wine-soft);
+  --color-ochre: var(--c-ochre);
+  --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-sm: 2px;
+  --radius: 3px;
+  --radius-md: 4px;
+}
+
+html,
+body {
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--c-wine-soft);
+}
+
+/* ---------- Reusable editorial primitives ---------- */
+@layer components {
+  .eyebrow {
+    @apply font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-ink-3;
+  }
+  .display {
+    @apply font-serif text-4xl font-light leading-[1.05] tracking-tight text-ink md:text-5xl;
+  }
+  .h2 {
+    @apply font-serif text-2xl font-normal tracking-tight text-ink;
+  }
+  .h3 {
+    @apply font-serif text-lg font-medium text-ink;
+  }
+  .rule {
+    @apply border-t border-line;
+  }
+  .panel {
+    @apply rounded-sm border border-line bg-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-line bg-transparent px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-ink-3 hover:bg-paper-2 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .link {
+    @apply text-wine underline decoration-wine/30 underline-offset-4 hover:decoration-wine;
+  }
+  .input {
+    @apply w-full rounded-sm border border-line bg-card px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-ink-3 focus:outline-none;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-sm border border-line px-2 py-0.5 text-[11px] font-medium tracking-wide text-ink-2;
+  }
+  .tag-level {
+    @apply inline-flex items-center rounded-sm bg-olive-soft px-1.5 py-0.5 font-sans text-[10px] font-semibold tracking-wider text-olive;
+  }
+  .prose-it {
+    @apply font-serif text-ink;
+    font-size: var(--reading-size, 1.25rem);
+    line-height: 1.75;
+    hyphens: auto;
+  }
+  .prose-it p + p {
+    text-indent: 1.5em;
+  }
+}
+
+/* Restrained motion */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+/* Flashcard 3D flip */
+.flip {
+  perspective: 1400px;
+}
+.flip-inner {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
