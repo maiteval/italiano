@@ -4,6 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath, URL } from "node:url";
 
 export default defineConfig({
+  // GitHub Pages serves the app under /italiano/; the workflow sets BASE_PATH.
+  // Locally (dev, Cloudflare Pages) it stays at the root.
+  base: process.env.BASE_PATH || "/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

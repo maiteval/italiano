@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["principal"]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -34,6 +34,9 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: /italiano/
+
+      - name: SPA fallback for client-side routes
+        run: cp dist/index.html dist/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
